@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Sync Replication Costs, Fake Data, and Leaky Pipelines",
+    "slug": "sync-replication-costs-fake-data-and-leaky-pipelines",
+    "href": "posts/sync-replication-costs-fake-data-and-leaky-pipelines.html",
+    "date": "",
+    "date_label": "",
+    "author": null,
+    "summary": "A Postgres replication cost debate, a public-data rebuild of a deleted climate map, and three stories about data you can't trust or control.",
+    "body": "It was a thin week for classic data engineering on HN, so I picked the five stories that touch on how data gets moved, trusted, rebuilt and leaked. One is about Postgres internals. The other four are cautionary tales about data quality, provenance and third-party collection. I'm working from titles and thread stats rather than full article text, so treat the takeaways below as pointers to read further, not summaries of every detail.\n\n## Postgres synchronous replication may not need to cost 3x\n\nClickHouse argues in [Why Postgres synchronous replication doesn't have to cost 3x](https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x) that durable, synchronously replicated Postgres doesn't have to triple your bill. The title is the claim, so read the post for the mechanism and the tradeoffs. It matters because many of us run Postgres as the source of truth feeding warehouses and CDC pipelines, and replication cost is often what pushes teams to relax durability. Note that the author is a vendor with a stake in the answer, and the thread is small (108 points, 23 comments), so check the numbers against your own setup. [HN discussion](https://news.ycombinator.com/item?id=50835970)\n\n## 500 papers report randomly generated numbers as data\n\n[500 papers report randomly generated numbers as data](https://blacklight.science/posts/papers-report-rng-data/) is a data-quality story at scale. Whatever the details, the title alone says that fabricated or randomly generated values made it through review and into published results. Our version of this is a column that looks plausible, passes not-null checks, and is quietly synthetic or defaulted. If your tests only check shape and nulls, they won't catch it. [HN discussion](https://news.ycombinator.com/item?id=50846518)\n\n## Rebuilding a deleted climate map from public data\n\nA team [recreated a climate map DOGE took down last year using public data](https://fulton-ring.github.io/nri-future-risk/). This is a good reminder that reproducible pipelines over open datasets are a form of resilience. If your analysis depends on a source that someone else can pull, you should know how to rebuild it. The thread is quiet (41 points, 3 comments), but the project is worth a look if you build on public datasets. [HN discussion](https://news.ycombinator.com/item?id=50828059)\n\n## Bank forms sending hashed SSNs to X and Reddit, even without a submit\n\nThe research post [Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit](https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/) says online forms can collect data even if you never hit submit. Its title says hashed values, SSNs included, are going to ad platforms. Hashing is not anonymization, and that applies to your own pipelines too. If you hash identifiers and call them safe, this thread (722 points) is a good prompt to revisit that assumption. [HN discussion](https://news.ycombinator.com/item?id=50759957)\n\n## A wave of Japanese data leaks traced to one marketing tool\n\n[A Wave of Data Leaks in Japan Comes from a Single Marketing Tool](https://unseen-japan.com/karte-data-leak-japan-banks/) points to a shared third-party tool, KARTE, as the common thread in multiple leaks at banks. For data engineers, this is a supply-chain lesson: every SaaS tool you pipe customer data into is part of your attack surface. Keep an inventory of who receives what, and treat marketing integrations like any other downstream consumer. [HN discussion](https://news.ycombinator.com/item?id=50788834)\n\n**Takeaway:** Know where your data goes, check that it's real, and make sure you can rebuild it.",
+    "image": null,
+    "tags": [
+      "postgres",
+      "data-quality",
+      "data-privacy",
+      "replication",
+      "public-data"
+    ],
+    "sources": [
+      {
+        "title": "Why Postgres synchronous replication doesn't have to cost 3x",
+        "url": "https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x"
+      },
+      {
+        "title": "500 papers report randomly generated numbers as data",
+        "url": "https://blacklight.science/posts/papers-report-rng-data/"
+      },
+      {
+        "title": "We recreated a climate map DOGE took down last year with public data",
+        "url": "https://fulton-ring.github.io/nri-future-risk/"
+      },
+      {
+        "title": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit",
+        "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/"
+      },
+      {
+        "title": "A Wave of Data Leaks in Japan Comes from a Single Marketing Tool",
+        "url": "https://unseen-japan.com/karte-data-leak-japan-banks/"
+      }
+    ]
+  }
+]

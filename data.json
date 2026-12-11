@@ -1,0 +1,19 @@
+{
+  "site_type": "blog",
+  "generated_at": "2026-12-11T06:45:19.497222+00:00",
+  "posts": [
+    {
+      "title": "Sync Replication Costs, Fake Data, and Leaky Pipelines",
+      "slug": "sync-replication-costs-fake-data-and-leaky-pipelines",
+      "date": "",
+      "summary": "A Postgres replication cost debate, a public-data rebuild of a deleted climate map, and three stories about data you can't trust or control.",
+      "tags": [
+        "postgres",
+        "data-quality",
+        "data-privacy",
+        "replication",
+        "public-data"
+      ]
+    }
+  ]
+}
