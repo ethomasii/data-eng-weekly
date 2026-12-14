@@ -1,20 +1,20 @@
 [
   {
-    "title": "Sync Replication Costs, Fake Data, and Leaky Pipelines",
-    "slug": "sync-replication-costs-fake-data-and-leaky-pipelines",
-    "href": "posts/sync-replication-costs-fake-data-and-leaky-pipelines.html",
+    "title": "Postgres Gets Cheaper Replication, Deeper Tracing, and a JIT Reversal",
+    "slug": "postgres-gets-cheaper-replication-deeper-tracing-and-a-jit-reversal",
+    "href": "posts/postgres-gets-cheaper-replication-deeper-tracing-and-a-jit-reversal.html",
     "date": "",
     "date_label": "",
     "author": null,
-    "summary": "A Postgres replication cost debate, a public-data rebuild of a deleted climate map, and three stories about data you can't trust or control.",
-    "body": "It was a thin week for classic data engineering on HN, so I picked the five stories that touch on how data gets moved, trusted, rebuilt and leaked. One is about Postgres internals. The other four are cautionary tales about data quality, provenance and third-party collection. I'm working from titles and thread stats rather than full article text, so treat the takeaways below as pointers to read further, not summaries of every detail.\n\n## Postgres synchronous replication may not need to cost 3x\n\nClickHouse argues in [Why Postgres synchronous replication doesn't have to cost 3x](https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x) that durable, synchronously replicated Postgres doesn't have to triple your bill. The title is the claim, so read the post for the mechanism and the tradeoffs. It matters because many of us run Postgres as the source of truth feeding warehouses and CDC pipelines, and replication cost is often what pushes teams to relax durability. Note that the author is a vendor with a stake in the answer, and the thread is small (108 points, 23 comments), so check the numbers against your own setup. [HN discussion](https://news.ycombinator.com/item?id=50835970)\n\n## 500 papers report randomly generated numbers as data\n\n[500 papers report randomly generated numbers as data](https://blacklight.science/posts/papers-report-rng-data/) is a data-quality story at scale. Whatever the details, the title alone says that fabricated or randomly generated values made it through review and into published results. Our version of this is a column that looks plausible, passes not-null checks, and is quietly synthetic or defaulted. If your tests only check shape and nulls, they won't catch it. [HN discussion](https://news.ycombinator.com/item?id=50846518)\n\n## Rebuilding a deleted climate map from public data\n\nA team [recreated a climate map DOGE took down last year using public data](https://fulton-ring.github.io/nri-future-risk/). This is a good reminder that reproducible pipelines over open datasets are a form of resilience. If your analysis depends on a source that someone else can pull, you should know how to rebuild it. The thread is quiet (41 points, 3 comments), but the project is worth a look if you build on public datasets. [HN discussion](https://news.ycombinator.com/item?id=50828059)\n\n## Bank forms sending hashed SSNs to X and Reddit, even without a submit\n\nThe research post [Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit](https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/) says online forms can collect data even if you never hit submit. Its title says hashed values, SSNs included, are going to ad platforms. Hashing is not anonymization, and that applies to your own pipelines too. If you hash identifiers and call them safe, this thread (722 points) is a good prompt to revisit that assumption. [HN discussion](https://news.ycombinator.com/item?id=50759957)\n\n## A wave of Japanese data leaks traced to one marketing tool\n\n[A Wave of Data Leaks in Japan Comes from a Single Marketing Tool](https://unseen-japan.com/karte-data-leak-japan-banks/) points to a shared third-party tool, KARTE, as the common thread in multiple leaks at banks. For data engineers, this is a supply-chain lesson: every SaaS tool you pipe customer data into is part of your attack surface. Keep an inventory of who receives what, and treat marketing integrations like any other downstream consumer. [HN discussion](https://news.ycombinator.com/item?id=50788834)\n\n**Takeaway:** Know where your data goes, check that it's real, and make sure you can rebuild it.",
+    "summary": "Three Postgres internals stories, plus a data-integrity scandal and a reproducible-packaging spec. These are the five items from last week's HN worth a data engineer's time.",
+    "body": "Most of last week's HN front page was breaches and AI drama. Underneath it, a few items bear on how we run Postgres, how far we trust data, and how we ship big artifacts reproducibly. Here are the five I'd read. I've worked from titles and the linked pages' framing, so treat the summaries as pointers, not full reviews.\n\n## Postgres synchronous replication may not need to cost 3x\n\nClickHouse published [Why Postgres synchronous replication doesn't have to cost 3x](https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x) ([HN discussion](https://news.ycombinator.com/item?id=50835970)). The title challenges the usual assumption that durable, synchronously replicated Postgres multiplies your cost. If you run Postgres as an operational source or a metadata store for your pipelines, the replication cost model drives your durability decisions. Note the author is a vendor with a stake in Postgres-adjacent infrastructure, so read the cost argument with that in mind.\n\n## Postgres 19 is flip-flopping on JIT defaults\n\nSnowflake's engineering blog covers [Postgres 19: JIT Defaults Are Flip-Flopping](https://www.snowflake.com/en/blog/engineering/postgres-19-jit-default-change/) ([HN discussion](https://news.ycombinator.com/item?id=50853105)). JIT compilation is a setting that tends to matter for long analytical queries and can hurt short ones. A default change in the next major version is therefore worth knowing about before you upgrade. Pin the setting explicitly in your configs and benchmark your heaviest queries, rather than inheriting whichever default ships.\n\n## Tracing PostgreSQL production builds with eBPF and DWARF\n\n[Tracing PostgreSQL Production Builds with eBPF and Dwarf](https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html) ([HN discussion](https://news.ycombinator.com/item?id=50874099)) is about observing Postgres in production builds using eBPF and DWARF debug info. It has few points and no comments yet, but it's the practical kind of internals work that helps when a slow load or query can't be explained from logs alone. Bookmark it for the next time `EXPLAIN` doesn't tell you enough.\n\n## Roughly 500 papers report randomly generated numbers as data\n\nTwo posts landed on the same topic: [Detecting unreported random number generation in scientific papers](https://moreisdifferent.blog/p/detecting-random-number-generator) ([HN discussion](https://news.ycombinator.com/item?id=50859662)), and a companion piece, [500 papers report randomly generated numbers as data](https://blacklight.science/posts/papers-report-rng-data/) ([HN discussion](https://news.ycombinator.com/item?id=50846518)). I'm counting them as one story, and the source link is the first. The headline claim is that detection methods can flag numbers that look randomly generated rather than measured. For data engineers this is a reminder that \"the data arrived and passed schema checks\" says nothing about whether it's real. Distribution and plausibility checks belong next to your not-null tests.\n\n## Deterministic BitTorrent infohashes for open-weight models\n\n[Deterministic BitTorrent Infohashes for Open-Weight Models](https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md) ([HN discussion](https://news.ycombinator.com/item?id=50876782)) is a packing spec. It aims to give the same model files the same infohash, so independent parties can seed and verify the same artifact. Moving large files around is a data engineering problem too. Reproducible packaging, where identical inputs produce an identical content address, is the property you want for datasets and model weights alike.\n\n**Takeaway:** Pin your Postgres settings, don't assume your data is real because it loaded, and make your big artifacts reproducible.",
     "image": null,
     "tags": [
       "postgres",
       "data-quality",
-      "data-privacy",
       "replication",
-      "public-data"
+      "reproducibility",
+      "data-engineering"
     ],
     "sources": [
       {
@@ -22,20 +22,20 @@
         "url": "https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x"
       },
       {
-        "title": "500 papers report randomly generated numbers as data",
-        "url": "https://blacklight.science/posts/papers-report-rng-data/"
+        "title": "Postgres 19: JIT Defaults Are Flip-Flopping",
+        "url": "https://www.snowflake.com/en/blog/engineering/postgres-19-jit-default-change/"
       },
       {
-        "title": "We recreated a climate map DOGE took down last year with public data",
-        "url": "https://fulton-ring.github.io/nri-future-risk/"
+        "title": "Tracing PostgreSQL Production Builds with eBPF and Dwarf",
+        "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html"
       },
       {
-        "title": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit",
-        "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/"
+        "title": "Detecting unreported random number generation in scientific papers",
+        "url": "https://moreisdifferent.blog/p/detecting-random-number-generator"
       },
       {
-        "title": "A Wave of Data Leaks in Japan Comes from a Single Marketing Tool",
-        "url": "https://unseen-japan.com/karte-data-leak-japan-banks/"
+        "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+        "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md"
       }
     ]
   }

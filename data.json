@@ -1,18 +1,18 @@
 {
   "site_type": "blog",
-  "generated_at": "2026-12-11T06:45:19.497222+00:00",
+  "generated_at": "2026-12-14T08:02:00.765978+00:00",
   "posts": [
     {
-      "title": "Sync Replication Costs, Fake Data, and Leaky Pipelines",
-      "slug": "sync-replication-costs-fake-data-and-leaky-pipelines",
+      "title": "Postgres Gets Cheaper Replication, Deeper Tracing, and a JIT Reversal",
+      "slug": "postgres-gets-cheaper-replication-deeper-tracing-and-a-jit-reversal",
       "date": "",
-      "summary": "A Postgres replication cost debate, a public-data rebuild of a deleted climate map, and three stories about data you can't trust or control.",
+      "summary": "Three Postgres internals stories, plus a data-integrity scandal and a reproducible-packaging spec. These are the five items from last week's HN worth a data engineer's time.",
       "tags": [
         "postgres",
         "data-quality",
-        "data-privacy",
         "replication",
-        "public-data"
+        "reproducibility",
+        "data-engineering"
       ]
     }
   ]
